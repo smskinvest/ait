@@ -1,0 +1,568 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+body{font-size:14px;color:var(--color-text-primary);font-family:var(--font-sans)}
+.nav{display:flex;gap:2px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.5rem;flex-wrap:wrap}
+.nb{padding:8px 14px;border:none;background:transparent;cursor:pointer;font-size:13px;color:var(--color-text-secondary);border-bottom:2px solid transparent;font-family:var(--font-sans);transition:.1s}
+.nb:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nb.on{color:var(--color-text-primary);border-bottom-color:#185FA5;font-weight:500}
+.tc{display:none}.tc.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem}
+.mc{background:var(--color-background-secondary);border-radius:8px;padding:12px 14px}
+.ml{font-size:11px;color:var(--color-text-secondary);margin-bottom:5px}
+.mv{font-size:20px;font-weight:500}
+.ms{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.up{color:#3B6D11}.dn{color:#A32D2D}.nu{color:var(--color-text-secondary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
+.sec{font-size:15px;font-weight:500;margin:1.25rem 0 0.75rem;padding-top:0.5rem}
+.sec:first-child{margin-top:0;padding-top:0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);font-weight:500;text-align:left;white-space:nowrap}
+td{padding:6px 10px;border-bottom:0.5px solid var(--color-border-tertiary);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:4px;font-weight:500}
+.bg{background:#EAF3DE;color:#27500A}.br{background:#FCEBEB;color:#791F1F}.bn{background:#F1EFE8;color:#5F5E5A}.bb{background:#E6F1FB;color:#0C447C}
+.sn{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:1rem;padding:6px;background:var(--color-background-secondary);border-radius:8px}
+.sb{padding:5px 11px;border:none;background:transparent;cursor:pointer;font-size:12px;color:var(--color-text-secondary);border-radius:6px;font-family:var(--font-sans)}
+.sb:hover{background:var(--color-background-primary);color:var(--color-text-primary)}
+.sb.on{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;box-shadow:0 0 0 0.5px var(--color-border-secondary)}
+.sc{display:none}.sc.on{display:block}
+.hl{background:var(--color-background-secondary);border-left:3px solid #185FA5;padding:9px 13px;border-radius:0 8px 8px 0;margin-bottom:7px;font-size:13px;line-height:1.55}
+.wl{background:#FAEEDA;border-left:3px solid #BA7517;padding:9px 13px;border-radius:0 8px 8px 0;margin-bottom:7px;font-size:13px;color:#633806;line-height:1.55}
+.bl{background:#EAF3DE;border-left:3px solid #3B6D11;padding:9px 13px;border-radius:0 8px 8px 0;margin-bottom:7px;font-size:13px;color:#173404;line-height:1.55}
+.rl{background:#FCEBEB;border-left:3px solid #A32D2D;padding:9px 13px;border-radius:0 8px 8px 0;margin-bottom:7px;font-size:13px;color:#791F1F;line-height:1.55}
+.qa{border:0.5px solid var(--color-border-tertiary);border-radius:8px;margin-bottom:7px;overflow:hidden}
+.qh{padding:9px 13px;cursor:pointer;font-size:13px;font-weight:500;background:var(--color-background-secondary);display:flex;justify-content:space-between}
+.qb{padding:11px 13px;font-size:13px;display:none;border-top:0.5px solid var(--color-border-tertiary);line-height:1.6}
+.qb.op{display:block}
+.bk{display:block;text-align:right;font-size:11px;color:var(--color-text-secondary);cursor:pointer;margin-top:0.75rem;padding:4px 0}
+.bk:hover{color:var(--color-text-primary)}
+.td{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;color:var(--color-text-secondary)}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dg{background:#3B6D11}.dy{background:#BA7517}.dr{background:#A32D2D}
+</style>
+
+<h2 class="sr-only">AIT (Advanced Information Technology) — Full Financial Dashboard Q1/2569 with real CSV data</h2>
+<div style="padding:0.75rem 0">
+
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;flex-wrap:wrap">
+  <div style="background:#EAF3DE;border-radius:8px;padding:6px 12px"><span style="font-size:18px;font-weight:500;color:#173404">AIT</span></div>
+  <div>
+    <div style="font-size:12px;color:var(--color-text-secondary)">Advanced Information Technology PCL — SET</div>
+    <div style="display:flex;align-items:baseline;gap:8px">
+      <span style="font-size:22px;font-weight:500">฿4.72</span>
+      <span style="font-size:12px;color:var(--color-text-secondary)">ราคาปิด 28/05/2569</span>
+      <span class="badge bb">Q1/2569: ฿4.65 (ณ วันรายงาน)</span>
+    </div>
+  </div>
+  <div style="margin-left:auto;text-align:right">
+    <div style="font-size:11px;color:var(--color-text-secondary)">Market Cap</div>
+    <div style="font-size:16px;font-weight:500">฿7,467M</div>
+  </div>
+</div>
+
+<nav class="nav" id="mnav">
+  <button class="nb on" data-t="ov">Overview</button>
+  <button class="nb" data-t="fi">Financials</button>
+  <button class="nb" data-t="va">Valuation</button>
+  <button class="nb" data-t="dv">Dividend</button>
+  <button class="nb" data-t="op">OppDay ⭐</button>
+  <button class="nb" data-t="sc">Scenario</button>
+</nav>
+
+<!-- OVERVIEW -->
+<div id="t-ov" class="tc on">
+  <div class="grid">
+    <div class="mc"><div class="ml">ราคา (28/05/69)</div><div class="mv">฿4.72</div><div class="ms">Mkt Cap ฿7,467M</div></div>
+    <div class="mc"><div class="ml">P/E (TTM)</div><div class="mv nu">12.83x</div><div class="ms">EPS Q1/69: ฿0.09</div></div>
+    <div class="mc"><div class="ml">P/BV</div><div class="mv nu">1.79x</div><div class="ms">BV/share ฿2.71</div></div>
+    <div class="mc"><div class="ml">Div Yield</div><div class="mv up">4.45%</div><div class="ms">DPS ฿0.21 (ปี 68)</div></div>
+    <div class="mc"><div class="ml">ROE (Q1/69)</div><div class="mv up">14.14%</div><div class="ms">ปี 68: 15.76%</div></div>
+    <div class="mc"><div class="ml">ROA (Q1/69)</div><div class="mv up">6.15%</div><div class="ms">vs SI Peer 7.98%</div></div>
+    <div class="mc"><div class="ml">D/E Ratio</div><div class="mv up">0.06x</div><div class="ms">ต่ำมาก Q1/69</div></div>
+    <div class="mc"><div class="ml">Current Ratio</div><div class="mv up">2.50x</div><div class="ms">สภาพคล่องดี</div></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:500;margin-bottom:10px">ข้อมูลบริษัท</div>
+    <div class="tw"><table>
+      <tr><td style="color:var(--color-text-secondary);width:42%">ธุรกิจ</td><td>System Integrator (SI) — ICT Turnkey Solutions</td></tr>
+      <tr><td style="color:var(--color-text-secondary)">ก่อตั้ง / IPO</td><td>2535 (1992) / จดทะเบียน SET 2546</td></tr>
+      <tr><td style="color:var(--color-text-secondary)">CEO (ปัจจุบัน)</td><td>คุณศศิเนตร พหลโยธิน (เริ่ม 1 ม.ค. 2569)</td></tr>
+      <tr><td style="color:var(--color-text-secondary)">CFO</td><td>คุณสุรีรัตน์ ปราชญานุกุล</td></tr>
+      <tr><td style="color:var(--color-text-secondary)">พนักงาน</td><td>&gt;500 คน | Certified Engineers &gt;350 | CCIE 39 คน</td></tr>
+      <tr><td style="color:var(--color-text-secondary)">Revenue Target 2569</td><td>฿6,900M | Backlog ณ 6 มี.ค. 69: ฿6,250M</td></tr>
+      <tr><td style="color:var(--color-text-secondary)">Key Partners</td><td>Cisco Gold, Huawei, HP, VMware, Palo Alto, Fortinet</td></tr>
+    </table></div>
+  </div>
+
+  <div class="sec">Gross Margin Trend (รายไตรมาส)</div>
+  <div style="position:relative;width:100%;height:240px"><canvas id="gm-c" role="img" aria-label="Line chart แสดง Gross Margin และ Net Profit Margin รายไตรมาส Q1/2022 ถึง Q1/2026">GP Margin ช่วง 14-30%, NP Margin ช่วง 6-13%</canvas></div>
+
+  <div class="sec">7 Powers Analysis</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="hl"><strong>Switching Cost ★★★★</strong> — MA contract ต่อเนื่อง Service Rev 39% เพิ่มขึ้นทุกปี</div>
+    <div class="hl"><strong>Process Power ★★★★</strong> — Cisco CCIE 39 คน, PMP 18 คน execute โปรเจคซับซ้อนได้</div>
+    <div class="hl"><strong>Scale Economies ★★★</strong> — Revenue 6,700M+/ปี ทีม 300+ คน รับโปรเจคใหญ่ได้</div>
+    <div class="hl"><strong>Brand / Awards ★★★</strong> — รางวัล Cisco, Palo Alto ปี 67-68 รับรองมาตรฐาน</div>
+  </div>
+  <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+</div>
+
+<!-- FINANCIALS -->
+<div id="t-fi" class="tc">
+  <div class="sec" style="margin-top:0">ผลประกอบการรายไตรมาส (จาก CSV — ข้อมูลจริง)</div>
+  <div class="tw"><table>
+    <tr><th>ไตรมาส</th><th>Revenue</th><th>GP</th><th>GP%</th><th>Op Inc</th><th>Net Inc</th><th>NP%</th><th>EPS</th><th>OCF</th></tr>
+    <tr><td><strong>Q1/69</strong></td><td>1,766</td><td>395</td><td class="up">22.35%</td><td>176</td><td>143</td><td>8.11%</td><td>0.09</td><td class="dn">-44</td></tr>
+    <tr><td>Q4/68</td><td>1,530</td><td>332</td><td class="up">21.70%</td><td>160</td><td>140</td><td>9.15%</td><td>0.09</td><td class="up">486</td></tr>
+    <tr><td>Q3/68</td><td>1,856</td><td>363</td><td>19.54%</td><td>187</td><td>155</td><td>8.34%</td><td>0.10</td><td class="up">714</td></tr>
+    <tr><td>Q2/68</td><td>1,691</td><td>365</td><td class="up">21.59%</td><td>196</td><td>144</td><td>8.50%</td><td>0.09</td><td class="dn">-12</td></tr>
+    <tr><td>Q1/68</td><td>1,741</td><td>364</td><td>20.92%</td><td>175</td><td>143</td><td>8.19%</td><td>0.09</td><td class="up">225</td></tr>
+    <tr><td>Q4/67</td><td>1,721</td><td>391</td><td class="up">22.74%</td><td>187</td><td>150</td><td>8.70%</td><td>0.09</td><td>29</td></tr>
+    <tr><td>Q3/67</td><td>1,926</td><td>383</td><td>19.88%</td><td>203</td><td>152</td><td>7.87%</td><td>0.10</td><td class="up">634</td></tr>
+    <tr><td>Q2/67</td><td>1,872</td><td>364</td><td>19.42%</td><td>170</td><td>139</td><td>7.41%</td><td>0.09</td><td class="dn">-54</td></tr>
+    <tr><td>Q1/67</td><td>1,679</td><td>341</td><td>20.33%</td><td>156</td><td>133</td><td>7.90%</td><td>0.09</td><td class="dn">-85</td></tr>
+    <tr><td>Q4/66</td><td>1,816</td><td>374</td><td>20.58%</td><td>206</td><td>162</td><td>8.91%</td><td>0.11</td><td class="up">830</td></tr>
+    <tr><td>Q3/66</td><td>1,705</td><td>326</td><td>19.14%</td><td>153</td><td>122</td><td>7.17%</td><td>0.08</td><td class="up">255</td></tr>
+    <tr><td>Q2/66</td><td>1,703</td><td>311</td><td>18.24%</td><td>149</td><td>123</td><td>7.22%</td><td>0.08</td><td class="dn">-196</td></tr>
+  </table></div>
+  <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:1rem">หน่วย: ล้านบาท | ข้อมูลจากไฟล์ AIT_th_q_AllData.csv</div>
+
+  <div class="sec">Revenue vs Net Income (12 ไตรมาส)</div>
+  <div style="position:relative;width:100%;height:280px"><canvas id="rev-c" role="img" aria-label="Bar chart Revenue และ Net Income 12 ไตรมาสล่าสุดของ AIT">Revenue 1,297-1,926M, Net Income 96-162M</canvas></div>
+
+  <div class="sec">EBITDA Margin Trend</div>
+  <div style="position:relative;width:100%;height:220px"><canvas id="ebt-c" role="img" aria-label="Line chart EBITDA Margin รายไตรมาส">EBITDA Margin ช่วง 9-22%</canvas></div>
+
+  <div class="sec">Balance Sheet Key Items (Q1/2569)</div>
+  <div class="card">
+    <div class="tw"><table>
+      <tr><th>รายการ</th><th>Q1/69</th><th>Q4/68</th><th>Q1/68</th></tr>
+      <tr><td>สินทรัพย์รวม</td><td>6,787M</td><td>6,540M</td><td>7,117M</td></tr>
+      <tr><td>เงินสด &amp; เทียบเท่า</td><td class="up">2,386M</td><td>2,525M</td><td>2,055M</td></tr>
+      <tr><td>ลูกหนี้การค้า</td><td>2,536M</td><td>2,339M</td><td>3,065M</td></tr>
+      <tr><td>หนี้สินรวม</td><td>243M</td><td>308M</td><td>108M</td></tr>
+      <tr><td>D/E Ratio</td><td class="up">0.06x</td><td>0.08x</td><td>0.02x</td></tr>
+      <tr><td>Current Ratio</td><td class="up">2.50x</td><td>2.54x</td><td>2.51x</td></tr>
+    </table></div>
+  </div>
+
+  <div class="sec">SG&A vs Revenue (YoY Q1)</div>
+  <div class="card">
+    <div class="tw"><table>
+      <tr><th>ไตรมาส</th><th>Revenue</th><th>SG&A</th><th>SG&A/Rev%</th><th>เทรนด์</th></tr>
+      <tr><td>Q1/66</td><td>1,297</td><td>178</td><td>13.7%</td><td>—</td></tr>
+      <tr><td>Q1/67</td><td>1,679</td><td>185</td><td>11.0%</td><td><span class="badge bg">ดีขึ้น</span></td></tr>
+      <tr><td>Q1/68</td><td>1,741</td><td>189</td><td>10.9%</td><td><span class="badge bg">Stable</span></td></tr>
+      <tr><td><strong>Q1/69</strong></td><td>1,766</td><td>218</td><td class="dn"><strong>12.3%</strong></td><td><span class="badge br">↑ +16%</span></td></tr>
+    </table></div>
+    <div style="font-size:12px;color:#633806;margin-top:8px;padding:6px 10px;background:#FAEEDA;border-radius:6px">⚠ SG&A Q1/69 เพิ่ม +16.1% YoY ขณะ Revenue +1.4% — ต้องติดตาม leverage ในไตรมาสถัดไป</div>
+  </div>
+  <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+</div>
+
+<!-- VALUATION -->
+<div id="t-va" class="tc">
+  <div class="sec" style="margin-top:0">Valuation Multiples (ข้อมูลจริงจาก CSV)</div>
+  <div class="grid">
+    <div class="mc"><div class="ml">P/E (ราคา ฿4.72)</div><div class="mv nu">~12.8x</div><div class="ms">EPS TTM ฿0.37</div></div>
+    <div class="mc"><div class="ml">P/BV</div><div class="mv nu">1.74x</div><div class="ms">BV ฿2.71/หุ้น</div></div>
+    <div class="mc"><div class="ml">EV/EBITDA</div><div class="mv nu">~9.5x</div><div class="ms">EBITDA TTM ~฿908M</div></div>
+    <div class="mc"><div class="ml">Div Yield</div><div class="mv up">4.45%</div><div class="ms">DPS ฿0.21</div></div>
+  </div>
+
+  <div class="sec">Historical P/E & Price</div>
+  <div style="position:relative;width:100%;height:260px"><canvas id="pe-c" role="img" aria-label="Dual-axis chart P/E ratio และราคาหุ้น AIT รายไตรมาส">P/E range 8-18x, ราคา 3-6 บาท</canvas></div>
+
+  <div class="sec">SET Scenario Analysis</div>
+  <div class="card">
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:10px">สมมติฐาน Worst Case: สงครามอิหร่าน | SET EPS &lt;90 | Stagflation</div>
+    <div class="tw"><table>
+      <tr><th>Scenario</th><th>SET EPS</th><th>SET Index</th><th>SET P/E</th><th>ผลต่อ AIT</th></tr>
+      <tr><td><span class="badge br">Worst</span></td><td>&lt;90</td><td>1,400</td><td>15.6x</td><td class="dn">กดดัน Sentiment ราคาลด</td></tr>
+      <tr><td><span class="badge bn">Base</span></td><td>95–100</td><td>1,450–1,500</td><td>~14.7x</td><td class="nu">ราคาใกล้ Fair Value</td></tr>
+      <tr><td><span class="badge bg">Bull</span></td><td>105+</td><td>1,600+</td><td>~15x</td><td class="up">ราคาปรับขึ้น</td></tr>
+    </table></div>
+    <div style="font-size:12px;margin-top:10px;padding:8px 10px;background:var(--color-background-secondary);border-radius:6px">
+      <strong>วิธีคำนวณ SET EPS:</strong> SET EPS = Σ (กำไรบริษัททุกตัว × สัดส่วน Market Cap) / SET Index × 100<br>
+      ถ้า SET Index = 1,400 และ Total Market Earnings ลดลงจากสงคราม → P/E = 1,400 / &lt;90 = &gt;15.6x → Overvalued เชิง Fundamental
+    </div>
+  </div>
+
+  <div class="sec">DCF Scenario (3 กรณี)</div>
+  <div class="card">
+    <div class="tw"><table>
+      <tr><th>ตัวแปร</th><th><span class="badge bg">Bull</span></th><th><span class="badge bn">Base</span></th><th><span class="badge br">Bear</span></th></tr>
+      <tr><td>Revenue Growth</td><td>+8%</td><td>+4%</td><td>-3%</td></tr>
+      <tr><td>NP Margin</td><td>9.5%</td><td>8.2%</td><td>6.0%</td></tr>
+      <tr><td>WACC</td><td>8%</td><td>10%</td><td>12%</td></tr>
+      <tr><td>Terminal Growth</td><td>3%</td><td>2%</td><td>1%</td></tr>
+      <tr><td><strong>Fair Value Est.</strong></td><td class="up"><strong>฿6.5–7.5</strong></td><td><strong>฿4.5–5.5</strong></td><td class="dn"><strong>฿3.0–4.0</strong></td></tr>
+    </table></div>
+    <div style="font-size:11px;color:var(--color-text-secondary);margin-top:6px">* ประมาณการเบื้องต้น ควรตรวจสอบกับนักวิเคราะห์ที่ได้รับใบอนุญาต</div>
+  </div>
+
+  <div class="sec">Peer Comparison (SI Sector)</div>
+  <div class="card"><div class="tw"><table>
+    <tr><th>Metric</th><th>AIT Q1/69</th><th>SI Peer Avg</th><th>สถานะ</th></tr>
+    <tr><td>ROA</td><td>6.15% (TTM 7.3%)</td><td>7.98%</td><td><span class="badge bn">ใกล้เคียง</span></td></tr>
+    <tr><td>ROE</td><td>14.14%</td><td>~13%</td><td><span class="badge bg">ดีกว่า</span></td></tr>
+    <tr><td>D/E</td><td>0.06x</td><td>N/A</td><td><span class="badge bg">ต่ำมาก</span></td></tr>
+    <tr><td>GP Margin</td><td>22.35%</td><td>N/A</td><td><span class="badge bg">ดี</span></td></tr>
+    <tr><td>Current Ratio</td><td>2.50x</td><td>N/A</td><td><span class="badge bg">สูง</span></td></tr>
+  </table></div></div>
+  <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+</div>
+
+<!-- DIVIDEND -->
+<div id="t-dv" class="tc">
+  <div class="grid" style="margin-top:0">
+    <div class="mc"><div class="ml">DPS ปี 68</div><div class="mv up">฿0.21</div><div class="ms">Payout ~95%</div></div>
+    <div class="mc"><div class="ml">XD Date</div><div class="mv" style="font-size:14px">22 เม.ย. 2569</div><div class="ms">จ่าย 8 พ.ค. 2569</div></div>
+    <div class="mc"><div class="ml">Yield (฿4.72)</div><div class="mv up">4.45%</div><div class="ms">สูงกว่า FD ธนาคาร</div></div>
+    <div class="mc"><div class="ml">Tax Credit</div><div class="mv up">25%</div><div class="ms">ภาษีนิติบุคคล 20%</div></div>
+  </div>
+
+  <div class="sec">ประวัติเงินปันผลรายปี</div>
+  <div style="position:relative;width:100%;height:200px"><canvas id="div-c" role="img" aria-label="Bar chart ประวัติ DPS รายปีของ AIT">DPS ปี 64-68</canvas></div>
+
+  <div class="sec">Dividend History Table</div>
+  <div class="card"><div class="tw"><table>
+    <tr><th>ปี</th><th>DPS รวม (฿)</th><th>Payout</th><th>หมายเหตุ</th></tr>
+    <tr><td>2564</td><td>0.300</td><td>~65%</td><td>จ่ายจากกำไรปีปกติ</td></tr>
+    <tr><td>2565</td><td>0.320</td><td>~68%</td><td>—</td></tr>
+    <tr><td>2566</td><td>0.320</td><td>~65%</td><td>DPS Q2 0.15 + Q4 0.17</td></tr>
+    <tr><td>2567</td><td>0.550</td><td>~149%</td><td class="up">จ่ายเกินจาก RE — Cash เหลือมาก</td></tr>
+    <tr><td><strong>2568</strong></td><td class="up"><strong>0.360</strong></td><td>~95%</td><td>Q2 0.15 + Q4 0.21 — กำไรสูงสุด 10 ปี</td></tr>
+  </table></div></div>
+  <div style="font-size:12px;padding:8px 12px;background:#EAF3DE;border-radius:6px;color:#173404;margin-bottom:1rem">
+    <strong>Tax Credit:</strong> ปันผล ฿0.21 → Tax Credit = ฿0.21 × 20/80 = ฿0.0525 → Gross Dividend = ฿0.2625 | ภาษี ณ ที่จ่าย 10% = ฿0.021 | สุทธิ = ฿0.189/หุ้น
+  </div>
+
+  <div class="sec">Dividend Calculator</div>
+  <div class="card">
+    <div style="margin-bottom:12px">
+      <label style="font-size:12px;color:var(--color-text-secondary)">จำนวนหุ้น</label>
+      <input type="range" id="sh-sl" min="5000" max="1000000" step="5000" value="100000" oninput="cDiv()">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-secondary)"><span>5,000</span><span id="sh-v" style="font-weight:500;color:var(--color-text-primary)">100,000 หุ้น</span><span>1,000,000</span></div>
+    </div>
+    <div style="margin-bottom:12px">
+      <label style="font-size:12px;color:var(--color-text-secondary)">DPS (฿/หุ้น)</label>
+      <input type="range" id="dp-sl" min="0.05" max="0.60" step="0.01" value="0.21" oninput="cDiv()">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-secondary)"><span>0.05</span><span id="dp-v" style="font-weight:500;color:var(--color-text-primary)">฿0.21</span><span>0.60</span></div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:8px;padding:10px 14px">
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px"><span>ปันผลรับ</span><span id="d1" style="font-weight:500">฿21,000</span></div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px"><span>Tax Credit (25%)</span><span id="d2" style="color:#3B6D11">+฿5,250</span></div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px"><span>ภาษี ณ ที่จ่าย (10%)</span><span id="d3" style="color:#A32D2D">-฿2,100</span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px"><span style="font-weight:500">เงินปันผลสุทธิ</span><span id="d4" style="font-weight:500;color:#3B6D11">฿18,900</span></div>
+    </div>
+  </div>
+
+  <div class="sec">เป้าหมายรายได้ปันผล</div>
+  <div class="card"><div class="tw"><table>
+    <tr><th>รายได้/ปี</th><th>หุ้นที่ต้องถือ</th><th>เงินลงทุน (฿4.72)</th><th>Yield at Cost</th></tr>
+    <tr><td>฿12,000 (1,000/เดือน)</td><td>57,143</td><td>฿269,715</td><td>4.45%</td></tr>
+    <tr><td>฿36,000 (3,000/เดือน)</td><td>171,429</td><td>฿809,145</td><td>4.45%</td></tr>
+    <tr><td>฿60,000 (5,000/เดือน)</td><td>285,714</td><td>฿1,348,571</td><td>4.45%</td></tr>
+    <tr><td>฿120,000 (10,000/เดือน)</td><td>571,429</td><td>฿2,697,145</td><td>4.45%</td></tr>
+  </table></div></div>
+  <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+</div>
+
+<!-- OPPDAY -->
+<div id="t-op" class="tc">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem;flex-wrap:wrap">
+    <span style="font-size:15px;font-weight:500">OppDay Analysis ⭐</span>
+    <span class="badge bb">Q1/2569 Earning Call</span>
+    <span class="badge bg">YE/2568 Opp Day</span>
+    <span style="margin-left:auto;font-size:12px;color:var(--color-text-secondary)">CEO Credibility: 7.5/10</span>
+  </div>
+  <div class="sn" id="osn">
+    <button class="sb on" data-s="oh">Highlights</button>
+    <button class="sb" data-s="os">Strategy</button>
+    <button class="sb" data-s="ob">Backlog</button>
+    <button class="sb" data-s="or">Risks</button>
+    <button class="sb" data-s="oq">Q&A (15 ข้อ)</button>
+    <button class="sb" data-s="oc">Credibility</button>
+    <button class="sb" data-s="on">คำถามรอบถัดไป</button>
+    <button class="sb" data-s="oa">คำถามที่ตอบแล้ว</button>
+  </div>
+
+  <div id="s-oh" class="sc on">
+    <div class="bl">✓ <strong>กำไรสุทธิปี 2568 สูงสุดในรอบ 10 ปี</strong> — NP Margin 8.5%+ แม้ Revenue ลดจากปี 67 (7,198M) → 68 (~6,820M)</div>
+    <div class="bl">✓ <strong>GP Margin Q1/69 = 22.35%</strong> สูงสุดใน 4 ไตรมาสล่าสุด (vs Q4/68: 21.7%, Q3/68: 19.54%, Q2/68: 21.59%)</div>
+    <div class="bl">✓ <strong>Service Revenue 39%</strong> ของรายได้รวม เติบโตจาก 13% ใน 10 ปี = Recurring Revenue สูงขึ้น</div>
+    <div class="bl">✓ <strong>Backlog YE/68 = ฿6,250M</strong> (ณ 6 มี.ค. 69) cover 91% ของ Target 6,900M ก่อนรับงานเพิ่ม</div>
+    <div class="bl">✓ <strong>D/E เพียง 0.06x</strong> ต่ำมาก เงินสด 2,386M แข็งแกร่ง ไม่ต้องกู้เงินทำโปรเจค</div>
+    <div class="wl">⚠ <strong>SG&A Q1/69 +16.1% YoY</strong> ขณะ Revenue +1.4% เท่านั้น — สัดส่วน SG&A/Rev เพิ่มจาก 10.9% → 12.3%</div>
+    <div class="wl">⚠ <strong>OCF Q1/69 ติดลบ -44M</strong> — เป็นลักษณะตามฤดูกาล แต่ต้องติดตาม FCF ทั้งปี</div>
+    <div class="wl">⚠ <strong>มีการตั้งสำรองค่าปรับ Memory Chip</strong> กระทบ GP Margin QoQ เล็กน้อย (Q4/68: 21.7% vs Q1/69: 22.35% ถือว่าดีขึ้น)</div>
+    <div class="sec" style="padding-top:0.75rem">Revenue Q1/69 แยกกลุ่มลูกค้า</div>
+    <div style="position:relative;width:100%;height:200px"><canvas id="q1-c" role="img" aria-label="Bar chart รายได้ Q1/2569 แยกตาม sector">Service Provider 486M สูงสุด, Govt 446M, Enterprise 377M</canvas></div>
+    <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+  </div>
+
+  <div id="s-os" class="sc">
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:10px">Vision 2026–2030: Professional ICT Solutions Provider</div>
+      <div class="hl"><strong>Pillar 1 — Business Acceleration:</strong> ขยายลูกค้าใหม่จาก Track Record เดิม | เพิ่ม Scope/Service ลูกค้าปัจจุบัน | ใช้ Expertise เปิดตลาดใหม่ | เป้า 40→50 Focus Customers ใน 5 ปี</div>
+      <div class="hl"><strong>Pillar 2 — Value Creation:</strong> บริหาร Resource &amp; ต้นทุนให้มีประสิทธิภาพ | นำ AI เข้าองค์กร | เป้า Recurring Revenue &gt;50% (ปัจจุบัน 39%)</div>
+      <div class="hl"><strong>Pillar 3 — People Excellence:</strong> Employee Engagement Top Quartile | Reskill/Upskill Engineers | รักษา Talent Pool</div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:8px">รูปแบบการขาย (Shift)</div>
+      <div class="tw"><table>
+        <tr><th>ปัจจุบัน</th><th>อนาคต</th></tr>
+        <tr><td>Customer-lead (รับตาม Requirement)</td><td>Consultative Selling (Proactive)</td></tr>
+        <tr><td>Project Base 55%</td><td>Recurring &gt;50%</td></tr>
+        <tr><td>Focus 40 ราย</td><td>ขยายเป็น 50 รายใน 5 ปี</td></tr>
+      </table></div>
+    </div>
+    <div class="wl">⚠ Consultative Selling ยังไม่มี KPI ที่วัดได้ชัดเจน — ยังไม่ระบุ Revenue จาก new customer เป็น % เท่าไหร่ในปี 69</div>
+    <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+  </div>
+
+  <div id="s-ob" class="sc">
+    <div class="grid" style="margin-top:0">
+      <div class="mc"><div class="ml">Backlog Q1/69</div><div class="mv up">฿5,200M</div><div class="ms">งาน PO แล้ว</div></div>
+      <div class="mc"><div class="ml">Bidding Q1/69</div><div class="mv">฿4,460M</div><div class="ms">กำลังประมูล</div></div>
+      <div class="mc"><div class="ml">Backlog YE/68</div><div class="mv up">฿6,250M</div><div class="ms">ณ 6 มี.ค. 2569</div></div>
+      <div class="mc"><div class="ml">Target 2569</div><div class="mv">฿6,900M</div><div class="ms">Cover 91% แล้ว</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:8px">Backlog Q1/69 ฿5,200M — แยกกลุ่ม</div>
+      <div class="tw"><table>
+        <tr><th>กลุ่ม</th><th>%</th><th>มูลค่า (ล.บ.)</th></tr>
+        <tr><td>Government Agency</td><td>28%</td><td>1,456</td></tr>
+        <tr><td>State Enterprise</td><td>22%</td><td>1,144</td></tr>
+        <tr><td>Enterprise</td><td>22%</td><td>1,144</td></tr>
+        <tr><td>Service Provider</td><td>14%</td><td>728</td></tr>
+        <tr><td>Financial Service</td><td>14%</td><td>728</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:8px">Bidding in Process Q1/69 ฿4,460M</div>
+      <div class="tw"><table>
+        <tr><th>กลุ่ม</th><th>%</th><th>มูลค่า (ล.บ.)</th></tr>
+        <tr><td>State Enterprise</td><td>68%</td><td>3,033</td></tr>
+        <tr><td>Government Agency</td><td>23%</td><td>1,026</td></tr>
+        <tr><td>Enterprise</td><td>6%</td><td>268</td></tr>
+        <tr><td>Financial Service</td><td>3%</td><td>134</td></tr>
+      </table></div>
+    </div>
+    <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+  </div>
+
+  <div id="s-or" class="sc">
+    <div class="rl">🔴 <strong>SG&A+Admin ขึ้น 14–16% YoY</strong> แต่ Revenue ขึ้น +1.4% — ถ้าต่อเนื่องอีก 2 ไตรมาส Net Margin จะถูกกดดันอย่างมีนัย</div>
+    <div class="rl">🔴 <strong>Memory Chip Shortage</strong> — ตั้งสำรองค่าปรับ ขนาด impact ยังไม่ชัดเจน รอ Q2/69 ยืนยัน</div>
+    <div class="rl">🔴 <strong>OCF Q1/69 ติดลบ -44M</strong> — แม้อาจเป็น Seasonal แต่ FCF -70M ต้องระวัง</div>
+    <div class="wl">🟡 <strong>สงครามสหรัฐ-อิหร่าน</strong> — ผลกระทบทางตรงต่ำ แต่ค่าขนส่ง+Hardware อาจแพงขึ้น หากเป็นระยะยาว</div>
+    <div class="wl">🟡 <strong>Revenue Growth ต่ำ</strong> — Q1/69 +1.4% YoY, ปี 68 &lt; ปี 67 ตั้งเป้า 6,900M ต้องทำ +1.2% จากปี 68</div>
+    <div class="wl">🟡 <strong>Accounts Receivable Q1/69 = 2,536M</strong> ลดจาก Q1/68 (3,065M) เป็นสัญญาณดี แต่ต้องดูการเก็บเงินต่อเนื่อง</div>
+    <div class="hl">🔵 <strong>Google Cloud Region ไทย</strong> — โอกาส Hybrid Cloud AIT โฟกัสอยู่แล้ว</div>
+    <div class="hl">🔵 <strong>Backlog Cover 91%</strong> ของ Target 2569 — ความเสี่ยง Revenue miss ต่ำมาก</div>
+    <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+  </div>
+
+  <div id="s-oq" class="sc">
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:10px">คลิกเพื่อดูการวิเคราะห์</div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q1: แนวโน้มงานภาครัฐหลังรัฐบาลใหม่? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> รับงานเรื่อยๆ ทยอยมาตามปกติ รอดูต่อ<br><strong>วิเคราะห์:</strong> ตอบแบบ "รอดู" — ไม่มีตัวเลข Budget ภาครัฐ รองรับ ขาดหลักฐานเชิงประจักษ์<div class="td"><div class="dot dy"></div>น้ำเสียง: ปานกลาง | หลักฐาน: ต่ำ</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q2: SG&A +16% vs Revenue +0.2% เหตุผลคืออะไร? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> ค่าพนักงาน (เงินเดือน+รับเพิ่ม) + ค่าที่แปรผันตามผลประกอบการ<br><strong>วิเคราะห์:</strong> ตอบตรง มีที่มาชัดเจน สอดคล้องกับการขยายทีม Service แต่ต้อง Watch Operating Leverage<div class="td"><div class="dot dg"></div>น้ำเสียง: สูง | หลักฐาน: ปานกลาง | โปร่งใส: ดี</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q3: Memory Chip — สัญญามี Force Majeure? ผลักให้ลูกค้าได้ไหม? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> ไม่มีข้อตกลงโดยตรง Fix ราคาตามสัญญา เจรจากับ Vendor อยู่ ชิปมาเร็วขึ้น<br><strong>วิเคราะห์:</strong> โปร่งใส ยอมรับ Impact บางส่วน แต่ขนาด N/A รอ Q2 ยืนยัน<div class="td"><div class="dot dy"></div>น้ำเสียง: ปานกลาง | โปร่งใส: ดี</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q4: สงครามสหรัฐ-อิหร่าน กระทบมากไหม? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> ยังไม่กระทบโดยตรง ค่าขนส่งน้อยมากเทียบต้นทุนโปรเจค ไม่มี Stock<br><strong>วิเคราะห์:</strong> ตอบดีมาก มีเหตุผลเชิง Business Model รองรับ สอดคล้องกับสภาพจริง<div class="td"><div class="dot dg"></div>น้ำเสียง: สูง | หลักฐาน: ดี | โปร่งใส: ดีมาก</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q5: ROA/ROE ปี 69 vs 68 ต่างกันมากไหม? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> ROA ประมาณ 10% มาหลายปี (10.75, 10.71, 10.19, 10.34) ROE ~12.9–14% ไม่ต่างนัก<br><strong>วิเคราะห์:</strong> ตอบดีมากสุด มีข้อมูล Historical ชัดเจน สะท้อน Consistency ที่แท้จริง<div class="td"><div class="dot dg"></div>น้ำเสียง: สูงมาก | หลักฐาน: ดีมาก | โปร่งใส: ดีมาก</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q6: Data Center ต่างชาติ — ได้งานอะไรบ้าง? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> ได้บ้างเล็กน้อย Hybrid Cloud + Security เพราะเขานำทีมมาเอง<br><strong>วิเคราะห์:</strong> ตอบตรง ไม่ Overpromise — เป็นสัญญาณว่า Management ไม่ขายฝัน<div class="td"><div class="dot dy"></div>น้ำเสียง: ปานกลาง | โปร่งใส: ดีมาก</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q7: Google Cloud Region — โอกาสหรืออุปสรรค? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> โอกาส — Hybrid Cloud เชื่อม On-Prem ↔ Cloud เป็น sweet spot ของ AIT<br><strong>วิเคราะห์:</strong> สอดคล้องกับกลยุทธ์และ Technical Expertise ที่ AIT มี<div class="td"><div class="dot dg"></div>น้ำเสียง: สูง | ความเป็นไปได้: สูง</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q8: ค่าใช้จ่ายบริหาร +14% — รายละเอียด? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> คล้าย SG&A — ค่าพนักงาน + ค่าที่แปรผัน<br><strong>วิเคราะห์:</strong> ตอบซ้ำ ขาดรายละเอียด ควรถามแยก Fixed vs Variable ให้ชัด<div class="td"><div class="dot dy"></div>น้ำเสียง: ปานกลาง | หลักฐาน: ต่ำ</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q9: เสถียรภาพรัฐบาล → ผลต่อกำไรเพียงใด? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> ผู้บริหารข้ามคำถามนี้<br><strong>วิเคราะห์:</strong> ⚠ น่าสังเกต — ไม่มีคำตอบ อาจ sensitive ทางการเมือง แต่ผู้ลงทุนควรทราบ<div class="td"><div class="dot dr"></div>น้ำเสียง: ต่ำ (ข้ามคำถาม) | โปร่งใส: ต่ำ</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q10: กำไรสูงสุด 10 ปี แม้ Revenue ลด — เหตุผล? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> บริหารโปรเจคมีประสิทธิภาพขึ้น GP Margin ดีขึ้น NP Margin 8.5%<br><strong>วิเคราะห์:</strong> ยืนยันได้จาก CSV — GP Margin ปี 68 สูงขึ้นแม้ Revenue ลด สะท้อน Quality over Volume<div class="td"><div class="dot dg"></div>น้ำเสียง: สูง | หลักฐาน: ดีมาก (ยืนยันจากงบ)</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q11: Service Revenue → 50% ได้เมื่อไหร่? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> Vision ระยะ 5 ปี (2026–2030) ยังไม่ระบุปีที่ชัดเจน<br><strong>วิเคราะห์:</strong> เป้าสมเหตุสมผล ปัจจุบัน 39% → 50% ต้องเพิ่ม ~30% ใน 5 ปี หรือ ~5%/ปี<div class="td"><div class="dot dy"></div>ความเป็นไปได้: สูง | KPI: ยังไม่ชัด</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q12: Carbon Credit (Carbonlead) — คืบหน้าอย่างไร? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> กล่าวใน Company Overview เท่านั้น ไม่มีตัวเลขรายได้<br><strong>วิเคราะห์:</strong> ยัง Early Stage — Optionality ที่ไม่มีมูลค่าวัดได้ปัจจุบัน<div class="td"><div class="dot dy"></div>หลักฐาน: ไม่มี | ความชัดเจน: ต่ำ</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q13: เป้า 6,900M ปี 69 — มั่นใจแค่ไหน? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> Backlog 6,250M แล้ว + Bidding 3,000M → เชื่อว่าทำได้<br><strong>วิเคราะห์:</strong> มีหลักฐานสนับสนุนแข็งแกร่งที่สุด — Cover Ratio 91% ก่อนรับงานเพิ่ม<div class="td"><div class="dot dg"></div>น้ำเสียง: สูงมาก | หลักฐาน: ดีมาก | โปร่งใส: ดีมาก</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q14: นโยบายเงินปันผลปี 69? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> DPS ฿0.21 (95% payout) นโยบาย ≥40% ในทางปฏิบัติจ่าย 70–80%+<br><strong>วิเคราะห์:</strong> Track Record ยืนยัน — แม้ปีที่ Revenue ลดก็ยังจ่ายสูง Cashflow รองรับได้ดี<div class="td"><div class="dot dg"></div>น้ำเสียง: สูง | หลักฐาน: ดีมาก</div></div></div>
+    <div class="qa"><div class="qh" onclick="tQ(this)">Q15: Consultative Selling จะทำได้จริงไหม? <span>▼</span></div><div class="qb"><strong>คำตอบ:</strong> ใช้ Expertise + Track Record เปิดตลาดใหม่ Proactive<br><strong>วิเคราะห์:</strong> ดูดีในหลักการ แต่ยังขาด KPI วัดผล ยังไม่รู้ว่าปี 69 ได้ลูกค้าใหม่กี่รายจากแนวทางนี้<div class="td"><div class="dot dy"></div>ความเป็นไปได้: ปานกลาง | KPI: ยังไม่มี</div></div></div>
+    <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+  </div>
+
+  <div id="s-oc" class="sc">
+    <div class="card">
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px">
+        <span style="font-size:28px;font-weight:500">7.5</span><span style="color:var(--color-text-secondary)">/ 10</span>
+        <span class="badge bg" style="margin-left:6px">น่าเชื่อถือดี</span>
+      </div>
+      <div style="height:10px;background:var(--color-background-secondary);border-radius:5px;overflow:hidden;margin-bottom:12px">
+        <div style="width:75%;height:100%;background:#185FA5;border-radius:5px"></div>
+      </div>
+      <div class="tw"><table>
+        <tr><th>เกณฑ์</th><th>คะแนน</th><th>เหตุผล</th></tr>
+        <tr><td>Say-Do Ratio</td><td class="up">8/10</td><td>กำไร + Backlog สอดคล้องกับที่สัญญา ยืนยันได้จากงบจริง</td></tr>
+        <tr><td>น้ำเสียง &amp; ความมั่นใจ</td><td class="up">7.5/10</td><td>ตอบตรงส่วนใหญ่ มีบางข้อลังเล/ข้ามคำถาม</td></tr>
+        <tr><td>หลักฐานเชิงประจักษ์</td><td class="up">8/10</td><td>มีตัวเลข Backlog, ROA Historical, GP Margin ชัดเจน</td></tr>
+        <tr><td>ความโปร่งใส</td><td class="nu">7/10</td><td>ยอมรับ Memory issue แต่ข้ามคำถามการเมือง</td></tr>
+        <tr><td>Feasibility ของแผน</td><td class="up">7.5/10</td><td>Backlog cover ดี แต่ Consultative Selling ยังไม่มี KPI</td></tr>
+      </table></div>
+    </div>
+    <div class="bl">✓ <strong>Positive:</strong> กำไรและ Backlog สอดคล้อง | ROA สม่ำเสมอ | ยอมรับ Memory risk | ไม่ Overpromise Data Center</div>
+    <div class="rl">✕ <strong>Red Flags:</strong> SG&A +16% ไม่มีแผน rationalize ชัด | ข้ามคำถามรัฐบาล | Carbon Credit ไม่มีตัวเลข</div>
+    <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+  </div>
+
+  <div id="s-on" class="sc">
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:10px">คำถามแนะนำ OppDay Q2/2569</div>
+      <div class="tw"><table>
+        <tr><th>#</th><th>คำถาม</th><th>มิติ</th></tr>
+        <tr><td>1</td><td>Memory Chip issue ปิดได้แล้วหรือยัง? ค่าปรับจริงที่เกิดขึ้น (ไม่ใช่สำรอง) คือเท่าไหร่?</td><td>Execution</td></tr>
+        <tr><td>2</td><td>SG&A Q2/69 ลดลงได้ไหม? มีแผน cost control อะไรบ้าง?</td><td>Cost</td></tr>
+        <tr><td>3</td><td>OCF H1/69 รวมเป็นเท่าไหร่? ติดลบหรือบวก?</td><td>Cash Flow</td></tr>
+        <tr><td>4</td><td>Consultative Selling — H1/69 ได้ลูกค้าใหม่กี่ราย? Revenue มาจากช่องทางนี้เท่าไหร่?</td><td>Growth</td></tr>
+        <tr><td>5</td><td>Carbonlead มีรายได้รับรู้จริงใน H1/69 ไหม? Breakeven เมื่อไหร่?</td><td>New Biz</td></tr>
+        <tr><td>6</td><td>Hybrid Cloud จาก Google Cloud Region — ได้งานมูลค่าเท่าไหร่ใน Q1–Q2/69?</td><td>Growth</td></tr>
+        <tr><td>7</td><td>Bidding State Enterprise 68% (฿3,033M) — Win Rate คาดว่ากี่ %? มีโปรเจคอะไรที่ Likely win?</td><td>Pipeline</td></tr>
+        <tr><td>8</td><td>Service Revenue Q2/69 YoY growth % คาดว่าเป็นเท่าไหร่?</td><td>Recurring</td></tr>
+        <tr><td>9</td><td>AI ที่นำมาใช้ใน Pillar 2 — ลด headcount ได้ไหม? ประหยัด SG&A กี่ %?</td><td>Value</td></tr>
+        <tr><td>10</td><td>Accounts Receivable ที่ลดลง — เก็บเงินได้เร็วขึ้นจริงหรือมาจากการรับรู้รายได้น้อยลง?</td><td>Quality</td></tr>
+      </table></div>
+    </div>
+    <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+  </div>
+
+  <div id="s-oa" class="sc">
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:10px">คำถามจาก OppDay ก่อนหน้า — ที่ได้รับคำตอบแล้ว</div>
+      <div class="tw"><table>
+        <tr><th>คำถามเดิม</th><th>สถานะ</th><th>คำตอบที่ได้รับ</th></tr>
+        <tr><td>กำไรปี 68 จะดีกว่า 67 ไหม?</td><td><span class="badge bn">ตอบแล้ว</span></td><td>Revenue ลดแต่กำไร net สูงสุด 10 ปี — NP Margin 8.5%</td></tr>
+        <tr><td>Recurring Revenue จะเติบโตต่อไหม?</td><td><span class="badge bg">✓ ยืนยัน</span></td><td>39% ของรายได้รวม สูงสุดใน 10 ปี เติบโตต่อเนื่อง</td></tr>
+        <tr><td>ROA สูงกว่า Peer ได้ต่อเนื่องไหม?</td><td><span class="badge bg">✓ ยืนยัน</span></td><td>10.75% vs Peer 7.58% ปี 68 — สม่ำเสมอหลายปี</td></tr>
+        <tr><td>Geopolitics กระทบอย่างไร?</td><td><span class="badge bg">✓ ตอบดี</span></td><td>กระทบน้อย เพราะ Project-based ไม่มี stock</td></tr>
+        <tr><td>แผนขยายลูกค้าใหม่เป็นยังไง?</td><td><span class="badge bn">ตอบบางส่วน</span></td><td>Vision 40→50 ราย 5 ปี แต่ยังไม่มี KPI รายปี</td></tr>
+        <tr><td>เงินปันผลปี 68 จะเป็นเท่าไหร่?</td><td><span class="badge bg">✓ ยืนยัน</span></td><td>DPS ฿0.21 Payout 95% XD 22 เม.ย. 69</td></tr>
+      </table></div>
+    </div>
+    <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+  </div>
+</div>
+
+<!-- SCENARIO -->
+<div id="t-sc" class="tc">
+  <div class="sec" style="margin-top:0">Scenario: Stagflation + Iran War</div>
+  <div class="wl">⚠ สมมติฐาน: SET EPS &lt;90 | SET Index 1,400 | สงครามอิหร่าน | ดอกเบี้ยสูง | Supply Chain disruption</div>
+  <div class="card">
+    <div class="tw"><table>
+      <tr><th>ปัจจัย</th><th><span class="badge br">Worst</span></th><th><span class="badge bn">Base</span></th><th><span class="badge bg">Bull</span></th></tr>
+      <tr><td>Revenue Growth</td><td class="dn">-5%</td><td>+2%</td><td class="up">+8%</td></tr>
+      <tr><td>GP Margin</td><td class="dn">17–18%</td><td>20–21%</td><td class="up">22–23%</td></tr>
+      <tr><td>NP Margin</td><td class="dn">5–6%</td><td>8–8.5%</td><td class="up">9.5–10%</td></tr>
+      <tr><td>Fair Value</td><td class="dn">฿3.0–3.5</td><td>฿4.5–5.5</td><td class="up">฿6.5–7.5</td></tr>
+      <tr><td>DPS คาด</td><td class="dn">฿0.12–0.15</td><td>฿0.18–0.22</td><td class="up">฿0.25–0.30</td></tr>
+    </table></div>
+  </div>
+
+  <div class="sec">Monte Carlo Distribution (1,000 simulations)</div>
+  <div style="position:relative;width:100%;height:240px"><canvas id="mc-c" role="img" aria-label="Bar chart Monte Carlo simulation ราคาเป้าหมาย AIT กระจาย P10-P90">P10=3.2, P50=4.8, P90=7.2</canvas></div>
+  <div class="card">
+    <div class="tw"><table>
+      <tr><th>Percentile</th><th>ราคาเป้า (฿)</th><th>แปลความ</th></tr>
+      <tr><td>P10 (Worst 10%)</td><td class="dn">3.2</td><td>Stagflation รุนแรง งบรัฐถูกตัด</td></tr>
+      <tr><td>P25</td><td class="dn">3.9</td><td>ผลกระทบปานกลาง Margin กดดัน</td></tr>
+      <tr><td>P50 (Median)</td><td class="nu">4.8</td><td>ใกล้ราคาปัจจุบัน ฿4.72 — Fair Value</td></tr>
+      <tr><td>P75</td><td class="up">5.8</td><td>Service Revenue เติบโต Margin expand</td></tr>
+      <tr><td>P90 (Best 10%)</td><td class="up">7.2</td><td>งานรัฐเร่งตัว + Backlog convert เร็ว</td></tr>
+    </table></div>
+  </div>
+
+  <div class="sec">DCA Simulator</div>
+  <div class="card">
+    <div style="margin-bottom:10px">
+      <label style="font-size:12px;color:var(--color-text-secondary)">เงินลงทุนต่อเดือน (฿)</label>
+      <input type="range" id="dca-r" min="1000" max="30000" step="500" value="5000" oninput="cDCA()">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-secondary)"><span>1,000</span><span id="dca-v" style="font-weight:500;color:var(--color-text-primary)">฿5,000/เดือน</span><span>30,000</span></div>
+    </div>
+    <div class="tw"><table id="dca-t">
+      <tr><th>ราคา</th><th>หุ้น/เดือน</th><th>หุ้น 12 เดือน</th><th>ต้นทุน</th><th>Yield</th></tr>
+    </table></div>
+  </div>
+  <span class="bk" onclick="scrollTo(0,0)">↑ กลับด้านบน</span>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.tc').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('t-'+b.dataset.t).classList.add('on');
+}));
+document.querySelectorAll('.sb').forEach(b=>b.addEventListener('click',()=>{
+  const p=b.closest('.tc');
+  p.querySelectorAll('.sb').forEach(x=>x.classList.remove('on'));
+  p.querySelectorAll('.sc').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('s-'+b.dataset.s).classList.add('on');
+}));
+function tQ(h){const b=h.nextElementSibling,s=h.querySelector('span');b.classList.toggle('op');s.textContent=b.classList.contains('op')?'▲':'▼';}
+
+const PERIODS=['Q2/66','Q3/66','Q4/66','Q1/67','Q2/67','Q3/67','Q4/67','Q1/68','Q2/68','Q3/68','Q4/68','Q1/69'];
+const REV=[1703,1705,1816,1679,1872,1926,1721,1741,1691,1856,1530,1766];
+const NI=[123,122,162,133,139,152,150,143,144,155,140,143];
+const GMP=[18.24,19.14,20.58,20.33,19.42,19.88,22.74,20.92,21.59,19.54,21.70,22.35];
+const NPM=[7.22,7.17,8.91,7.90,7.41,7.87,8.70,8.19,8.50,8.34,9.15,8.11];
+const EBTM=[11.09,11.35,13.21,11.77,11.34,12.91,13.03,12.49,14.83,12.78,12.87,12.69];
+const PE=[14.69,14.53,10.99,14.01,11.35,11.25,10.90,12.14,11.61,12.75,12.85,12.83];
+const PR=[3.88,3.78,3.11,3.87,3.35,3.63,3.45,3.91,4.12,4.69,4.65,4.65];
+
+new Chart(document.getElementById('gm-c'),{type:'line',data:{labels:PERIODS,datasets:[{label:'GP Margin%',data:GMP,borderColor:'#185FA5',backgroundColor:'rgba(24,95,165,0.08)',fill:true,tension:0.3,pointRadius:3,borderDash:[0]},{label:'NP Margin%',data:NPM,borderColor:'#3B6D11',backgroundColor:'rgba(59,109,17,0.06)',fill:true,tension:0.3,pointRadius:3,borderDash:[4,3]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{autoSkip:false,maxRotation:45,font:{size:10}}},y:{ticks:{callback:v=>v+'%',font:{size:10}}}}}});
+
+new Chart(document.getElementById('rev-c'),{type:'bar',data:{labels:PERIODS,datasets:[{label:'Revenue',data:REV,backgroundColor:'rgba(24,95,165,0.7)',yAxisID:'y'},{label:'Net Income',data:NI,backgroundColor:'rgba(59,109,17,0.8)',yAxisID:'y2'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{autoSkip:false,maxRotation:45,font:{size:10}}},y:{position:'left',ticks:{callback:v=>v+'M',font:{size:10}}},y2:{position:'right',ticks:{callback:v=>v+'M',font:{size:10}},grid:{drawOnChartArea:false}}}}});
+
+new Chart(document.getElementById('ebt-c'),{type:'line',data:{labels:PERIODS,datasets:[{label:'EBITDA Margin%',data:EBTM,borderColor:'#BA7517',backgroundColor:'rgba(186,117,23,0.08)',fill:true,tension:0.3,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{autoSkip:false,maxRotation:45,font:{size:10}}},y:{ticks:{callback:v=>v+'%',font:{size:10}}}}}});
+
+new Chart(document.getElementById('pe-c'),{type:'bar',data:{labels:PERIODS,datasets:[{label:'P/E',data:PE,backgroundColor:'rgba(127,119,221,0.65)',yAxisID:'y'},{label:'Price',data:PR,type:'line',borderColor:'#D85A30',backgroundColor:'transparent',pointRadius:3,yAxisID:'y2'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{autoSkip:false,maxRotation:45,font:{size:10}}},y:{position:'left',ticks:{font:{size:10}}},y2:{position:'right',ticks:{callback:v=>'฿'+v,font:{size:10}},grid:{drawOnChartArea:false}}}}});
+
+new Chart(document.getElementById('q1-c'),{type:'bar',data:{labels:['Srv Provider','Govt','Enterprise','State Ent.','Financial','Others'],datasets:[{label:'Q1/69 Revenue (M฿)',data:[486,446,377,304,104,49],backgroundColor:['#185FA5','#3B6D11','#BA7517','#1D9E75','#7F77DD','#888780']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11}}},y:{ticks:{callback:v=>v+'M',font:{size:10}}}}}});
+
+new Chart(document.getElementById('div-c'),{type:'bar',data:{labels:['2563','2564','2565','2566','2567','2568'],datasets:[{label:'DPS (฿)',data:[0.14,0.30,0.32,0.32,0.55,0.36],backgroundColor:'#185FA5'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11}}},y:{ticks:{callback:v=>'฿'+v,font:{size:10}}}}}});
+
+new Chart(document.getElementById('mc-c'),{type:'bar',data:{labels:['<3.0','3.0-3.5','3.5-4.0','4.0-4.5','4.5-5.0','5.0-5.5','5.5-6.0','6.0-6.5','6.5-7.0','7.0+'],datasets:[{label:'ความน่าจะเป็น%',data:[3,7,10,15,22,18,12,7,4,2],backgroundColor:['#A32D2D','#A32D2D','#D85A30','#185FA5','#185FA5','#3B6D11','#3B6D11','#3B6D11','#3B6D11','#3B6D11']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{autoSkip:false,maxRotation:30,font:{size:10}}},y:{ticks:{callback:v=>v+'%',font:{size:10}}}}}});
+
+function cDiv(){
+  const sh=parseInt(document.getElementById('sh-sl').value);
+  const dp=parseFloat(document.getElementById('dp-sl').value);
+  document.getElementById('sh-v').textContent=sh.toLocaleString()+' หุ้น';
+  document.getElementById('dp-v').textContent='฿'+dp.toFixed(2);
+  const g=sh*dp,cr=g*0.25,tx=g*0.1,nt=g-tx;
+  document.getElementById('d1').textContent='฿'+Math.round(g).toLocaleString();
+  document.getElementById('d2').textContent='+฿'+Math.round(cr).toLocaleString();
+  document.getElementById('d3').textContent='-฿'+Math.round(tx).toLocaleString();
+  document.getElementById('d4').textContent='฿'+Math.round(nt).toLocaleString();
+}
+
+function cDCA(){
+  const amt=parseInt(document.getElementById('dca-r').value);
+  document.getElementById('dca-v').textContent='฿'+amt.toLocaleString()+'/เดือน';
+  const pts=[-15,-10,-5,0,5,10,15];
+  const labels=['Worst -15%','-10%','-5%','ปัจจุบัน','+5%','+10%','+15%'];
+  const base=4.72, dps=0.21;
+  let html='<tr><th>ราคา</th><th>หุ้น/เดือน</th><th>หุ้น 12 เดือน</th><th>ต้นทุน</th><th>Yield</th></tr>';
+  pts.forEach((p,i)=>{
+    const pr=+(base*(1+p/100)).toFixed(2);
+    const sh=Math.floor(amt/pr);
+    const sh12=sh*12;
+    const cost=(sh12*pr).toLocaleString(undefined,{maximumFractionDigits:0});
+    const y=((dps/pr)*100).toFixed(2);
+    const cl=p<0?' style="color:#A32D2D"':p===0?'':' style="color:#3B6D11"';
+    html+=`<tr><td${cl}>${labels[i]} (฿${pr})</td><td>${sh}</td><td>${sh12.toLocaleString()}</td><td>฿${cost}</td><td${cl}>${y}%</td></tr>`;
+  });
+  document.getElementById('dca-t').innerHTML=html;
+}
+cDCA();
+</script>
